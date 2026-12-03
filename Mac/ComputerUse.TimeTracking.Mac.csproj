@@ -2,7 +2,7 @@
 
   <!-- macOS menu bar app. Tracking, storage, and reporting come from the platform-neutral Core in Shared/Core. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>WinExe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

@@ -5,7 +5,7 @@ A menu bar app that records active time by application and writes daily PDF repo
 ## Requirements
 
 - macOS 12 or later
-- .NET 10 SDK
+- .NET 11 SDK
 
 ## Build and test
 

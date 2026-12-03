@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Platform-neutral tracker, storage, and report code shared by the Windows and Mac apps.
-       Targets net10.0 (LTS); the Windows app targets net10.0-windows10.0.19041.0 and the Mac app net10.0. -->
+       Targets net11.0; the Windows app targets net11.0-windows10.0.19041.0 and the Mac app net11.0. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>ComputerUse.TimeTracking</RootNamespace>

@@ -13,7 +13,7 @@ The app generates a PDF report with a summary of active time, first and last act
 ## Requirements
 
 - Windows 10 version 2004 or later, or Windows 11
-- .NET 10 SDK to build or run from source
+- .NET 11 SDK to build or run from source
 - 64-bit Windows to build the provided self-contained installer
 - Windows 10/11 SDK (`makeappx.exe` and `signtool.exe`) to build a signed MSIX package
 
@@ -46,7 +46,7 @@ The repository builds an MSIX package, a Windows app installer package format. I
 
 ### Build an MSIX
 
-On a 64-bit Windows machine with the .NET 10 SDK and Windows 10/11 SDK installed, open PowerShell at the repository root. Use a four-part package version and pass the exact subject of the signing certificate as `-Publisher`:
+On a 64-bit Windows machine with the .NET 11 SDK and Windows 10/11 SDK installed, open PowerShell at the repository root. Use a four-part package version and pass the exact subject of the signing certificate as `-Publisher`:
 
 ```powershell
 .\installer\build-msix.ps1 `

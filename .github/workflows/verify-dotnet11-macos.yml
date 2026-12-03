@@ -1,0 +1,15 @@
+name: Verify .NET 11 macOS tests
+on: [push]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Test macOS tracker
+        run: dotnet test Mac/tests/Mac.Tests/ComputerUse.TimeTracking.Mac.Tests.csproj --nologo

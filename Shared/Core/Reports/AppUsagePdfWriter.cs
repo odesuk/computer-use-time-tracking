@@ -1,8 +1,8 @@
 using System.Globalization;
 using ComputerUse.TimeTracking.Services;
-using PdfSharp;
-using PdfSharp.Drawing;
-using PdfSharp.Pdf;
+using PDFSharper;
+using PDFSharper.Drawing;
+using PDFSharper.Pdf;
 
 namespace ComputerUse.TimeTracking.Reports;
 

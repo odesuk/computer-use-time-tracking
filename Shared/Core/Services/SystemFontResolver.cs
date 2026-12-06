@@ -1,12 +1,11 @@
 using System.IO;
-using PdfSharp.Fonts;
+using PDFSharper.Fonts;
 
 namespace ComputerUse.TimeTracking.Services;
 
 /// <summary>
-/// Supplies sans-serif TrueType fonts to PDFsharp on macOS and Linux, where PDFsharp has no
-/// built-in font lookup. On Windows, PDFsharp's Core build only reads the installed fonts when
-/// <see cref="GlobalFontSettings.UseWindowsFontsUnderWindows"/> is set.
+/// Supplies one sans-serif TrueType face to PDFSharper on Windows, macOS and Linux. PDFSharper has no
+/// built-in font lookup.
 /// </summary>
 public sealed class SystemFontResolver : IFontResolver
 {
@@ -15,8 +14,13 @@ public sealed class SystemFontResolver : IFontResolver
     private static readonly object ConfigurationLock = new();
     private static bool _configured;
 
+    // Empty folder on non-Windows, so File.Exists is false there.
+    private static string WinFont(string file) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), file);
+
     private static readonly string[] RegularCandidates =
     {
+        WinFont("arial.ttf"),
+        WinFont("segoeui.ttf"),
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/Library/Fonts/Arial.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -26,6 +30,8 @@ public sealed class SystemFontResolver : IFontResolver
 
     private static readonly string[] BoldCandidates =
     {
+        WinFont("arialbd.ttf"),
+        WinFont("segoeuib.ttf"),
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
         "/Library/Fonts/Arial Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
@@ -47,24 +53,9 @@ public sealed class SystemFontResolver : IFontResolver
         lock (ConfigurationLock)
         {
             if (_configured) return;
-            if (OperatingSystem.IsWindows())
-            {
-                // Throws if already read or set elsewhere; in that case it is already decided.
-                try
-                {
-                    if (GlobalFontSettings.FontResolver is null) GlobalFontSettings.UseWindowsFontsUnderWindows = true;
-                }
-                catch (InvalidOperationException)
-                {
-                }
-
-                _configured = true;
-                return;
-            }
-
             string regular = RegularCandidates.FirstOrDefault(File.Exists)
                 ?? throw new InvalidOperationException("No supported TrueType font was found for PDF reports.");
-            GlobalFontSettings.FontResolver = new SystemFontResolver(regular, BoldCandidates.FirstOrDefault(File.Exists));
+            GlobalFontSettings.FontResolver ??= new SystemFontResolver(regular, BoldCandidates.FirstOrDefault(File.Exists));
             _configured = true;
         }
     }
